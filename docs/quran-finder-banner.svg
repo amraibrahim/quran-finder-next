@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title description">
+  <title id="title">Quran Finder</title>
+  <desc id="description">A dark green notebook grid with cream lettering and a gold accent introducing Quran Finder.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 H 0 V 40" fill="none" stroke="#f7f3ec" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="440" rx="16" fill="#1e3a2f"/>
+  <rect width="1200" height="440" rx="16" fill="url(#grid)"/>
+  <rect x="64" y="54" width="16" height="16" fill="#c5a55a"/>
+  <text x="96" y="68" fill="#f7f3ec" font-family="monospace" font-size="16" letter-spacing="2">AMRA IBRAHIM / QURAN FINDER</text>
+  <text x="64" y="185" fill="#f7f3ec" font-family="Georgia, serif" font-size="76">Find the verse.</text>
+  <rect x="64" y="258" width="520" height="24" fill="#c5a55a"/>
+  <text x="64" y="275" fill="#f7f3ec" font-family="Georgia, serif" font-style="italic" font-size="48">Read it in context.</text>
+  <text x="66" y="338" fill="#d8e1d7" font-family="Arial, sans-serif" font-size="20">Arabic · Transliteration · Translation · Meaning</text>
+  <path d="M 64 372 H 1136" stroke="#f7f3ec" stroke-opacity="0.2"/>
+  <text x="64" y="407" fill="#d8e1d7" font-family="monospace" font-size="13" letter-spacing="1">SEARCH THE TEXT. CHECK THE REFERENCE.</text>
+  <text x="1050" y="407" fill="#c5a55a" font-family="monospace" font-size="13">01 /</text>
+</svg>

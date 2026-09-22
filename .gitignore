@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+*.log
+.venv/
+package-lock.damaged.json
+data/arabic-source.json
