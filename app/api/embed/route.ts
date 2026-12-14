@@ -8,18 +8,49 @@ const HF_MODEL = process.env.HF_EMBED_MODEL ?? "sentence-transformers/paraphrase
 const MAX_RETRIES = 5;
 const RETRY_DELAY_MS = 3000;
 
+// This route spends the server's HF token, so bound how much one caller can use.
+// Limits allow the client fallback to embed the full corpus (~98 batches of 64).
+const MAX_TEXTS = 64;
+const MAX_TEXT_LENGTH = 2000;
+const RATE_LIMIT = 150;
+const RATE_WINDOW_MS = 60_000;
+const requestLog = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (requestLog.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  requestLog.set(ip, recent);
+  return recent.length > RATE_LIMIT;
+}
+
 function getToken() {
-  return process.env.HF_API_TOKEN || process.env.NEXT_PUBLIC_HF_TOKEN || "";
+  return process.env.HF_API_TOKEN || "";
 }
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (isRateLimited(ip)) {
+      return NextResponse.json({ error: "Too many requests. Try again in a minute." }, { status: 429 });
+    }
+
     const token = getToken();
     if (!token) return NextResponse.json({ error: "HF token missing — set HF_API_TOKEN in .env.local" }, { status: 500 });
 
     const body = (await req.json()) as Body;
     if (!body?.texts || !Array.isArray(body.texts)) {
       return NextResponse.json({ error: "Invalid request body, expected { texts: string[] }" }, { status: 400 });
+    }
+    if (
+      body.texts.length === 0 ||
+      body.texts.length > MAX_TEXTS ||
+      !body.texts.every((t) => typeof t === "string" && t.length > 0 && t.length <= MAX_TEXT_LENGTH)
+    ) {
+      return NextResponse.json(
+        { error: `Send 1-${MAX_TEXTS} non-empty strings of at most ${MAX_TEXT_LENGTH} characters.` },
+        { status: 400 }
+      );
     }
 
     const url = `https://router.huggingface.co/hf-inference/models/${HF_MODEL}/pipeline/feature-extraction`;

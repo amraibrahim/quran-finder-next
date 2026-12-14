@@ -6,7 +6,7 @@
 const HF_MODEL = process.env.HF_EMBED_MODEL ?? "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2";
 
 function getToken() {
-  return process.env.HF_API_TOKEN || process.env.NEXT_PUBLIC_HF_TOKEN || "";
+  return process.env.HF_API_TOKEN || "";
 }
 
 const MAX_RETRIES = 5;
